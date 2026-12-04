@@ -19,12 +19,13 @@ export default function Spotlight({
   const [boxes, setBoxes] = useState<Array<HTMLElement>>([]);
 
   useEffect(() => {
-    containerRef.current &&
+    if (containerRef.current) {
       setBoxes(
         Array.from(containerRef.current.children).map(
           (el) => el as HTMLElement,
         ),
       );
+    }
   }, []);
 
   useEffect(() => {
@@ -36,10 +37,6 @@ export default function Spotlight({
     };
   }, [boxes]);
 
-  useEffect(() => {
-    onMouseMove();
-  }, [mousePosition]);
-
   const initContainer = () => {
     if (containerRef.current) {
       containerSize.current.w = containerRef.current.offsetWidth;
@@ -47,7 +44,7 @@ export default function Spotlight({
     }
   };
 
-  const onMouseMove = () => {
+  useEffect(() => {
     if (containerRef.current) {
       const rect = containerRef.current.getBoundingClientRect();
       const { w, h } = containerSize.current;
@@ -67,7 +64,7 @@ export default function Spotlight({
         });
       }
     }
-  };
+  }, [mousePosition, boxes]);
 
   return (
     <div className={className} ref={containerRef}>
